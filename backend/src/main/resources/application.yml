@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: foodshare-backend
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:foodshare}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:foodshare_dev_password}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate # Schema is owned by Flyway
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# --- Custom application properties ---
+app:
+  jwt:
+    # Base64-encoded HMAC-SHA-256 secret (>= 32 bytes after decoding).
+    # Generate one with:  openssl rand -base64 48
+    secret: ${JWT_SECRET}
+    access-token-ttl-minutes: 60
+    refresh-token-ttl-days: 14
+    issuer: foodshare
+  cors:
+    allowed-origins: "http://localhost:5173,http://localhost:3000"
+  upload:
+    dir: ${UPLOAD_DIR:./uploads}
+    public-prefix: "/uploads/"
+  gemini:
+    api-key: ${GEMINI_API_KEY}
+    model: ${GEMINI_MODEL:gemini-2.5-flash}
+    timeout-seconds: 20
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.foodshare: DEBUG
+    org.hibernate.SQL: DEBUG
+    # Silence chatty Spring AI HTTP logs
+    org.springframework.ai: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:foodshare}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER:foodshare}
+    password: ${DB_PASSWORD:foodshare123}
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect

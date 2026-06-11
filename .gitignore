@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+target/
+*.jar
+*.war
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Cache
+.cache/
+.parcel-cache/
+*.tsbuildinfo
+
+# Testing
+coverage/
+
+# Misc
+*.tmp
+*.temp
+
+*.tex
+*.png
+*.jpg
+*.md
+*.pdf
+
+backend/target/
